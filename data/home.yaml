@@ -1,0 +1,92 @@
+banners:
+  - title: "Fostering the Future of Indian Classical Arts"
+    lead: "Fostering the Future of"
+    accent: "Indian Classical Arts"
+    eyebrow: "Since 1998"
+    cta: {text: "Explore our classes", link: /academy/classes/}
+    cta2: {text: "Explore our workshops", link: /events/edhita-workshops/}
+    img: banner-1.webp
+    alt: "Maa Chinmayi smiling as she sings on stage"
+    fit: contain
+    pos: "left center"
+    side: right
+  - title: "Keeping Traditions Alive, Inspiring New Paths"
+    lead: "Keeping Traditions Alive,"
+    accent: "Inspiring New Paths"
+    eyebrow: "Music · Dance · Culture"
+    cta: {text: "See our events", link: /events/}
+    img: banner-2.webp
+    alt: "A Bharatanatyam dancer in blue performing on stage"
+    fit: contain
+    pos: "22% center"
+    side: right
+  - title: "A sojourn through the Fine Arts"
+    lead: "A sojourn through"
+    accent: "the Fine Arts"
+    eyebrow: "25 years of URise"
+    cta: {text: "Read our story", link: /about/our-story/}
+    img: banner-3.webp
+    alt: "Two gurus sharing a laugh on stage"
+    fit: contain
+    pos: "right center"
+    side: left
+rebrand:
+  title: "URise Vedic Sangeetha Academy is now URise India Foundation!"
+  sub: "A New Identity, A Bigger Vision"
+  link: /about/our-story/
+jubilee:
+  title: "25 Years, One Spectacular Celebration"
+  sub: "The Grand Silver Jubilee – Relive the Magic!"
+  date: "URise Utsav · 25 & 26 November 2023 · Bengaluru"
+  img: jubilee-senior-gurus.webp
+  alt: "Senior gurus honoured on stage at the URise Silver Jubilee celebration"
+  link: /silver-jubilee/
+  facts:
+    - {num: "50", text: "Surabhi Awards to musicians, dancers, connoisseurs and parents"}
+    - {num: "3", text: "Taranga Kala Ratna awardees at the 20th edition"}
+    - {num: "2", text: "URise Pitamaha honours, for music and dance"}
+    - {num: "55", text: "volunteers behind the two-day festival"}
+padma:
+  pre: "A lifetime experience with"
+  title: "Dr. Padma Subrahmanyam"
+  text: "A Transformative Journey of Dance with the Legendary dance maestro Padma Vibhushan Dr. Padma Subrahmanyam!"
+why:
+  - {title: Create, text: "Creating art that never fades."}
+  - {title: Preserve, text: "Preserving our rich cultural heritage for generations of the morrow."}
+  - {title: Elevate, text: "Elevating oneself to tune in within, by experiencing the magic of the creative arts."}
+events:
+  - {name: "URise Utsav", tag: "Formerly Tarang · our National Youth Festival", img: event-urise-utsav.webp, link: /events/urise-utsav/}
+  - {name: "Kalarpan", tag: "An offering to the world of Arts", img: event-kalarpan.webp, link: /events/kalarpan/}
+  - {name: "Aradhana", tag: "An ode to our Musical Saints", img: event-aradhana.webp, link: /events/aradhana/}
+  - {name: "Bala Prathiba Utsav", tag: "Explore. Express. Excel", img: event-bala-pratibha.webp, link: /events/bala-prathiba-utsav/}
+  - {name: "Maatru Vandane", tag: "Celebrating the Mother Goddess", img: event-maatru-vandane.webp, link: /events/maatru-vandane/}
+  - {name: "Edhita Workshops", tag: "A space for the curious dancer", img: event-edhita.webp, link: /events/edhita-workshops/}
+about:
+  lead: "Spreading the message of peace through the powerful medium of the Fine Arts!"
+  text: "URise India Foundation is a registered organisation dedicated to promoting universal peace and harmony through the transformative power of the fine arts. By uniting individuals across caste, creed, and gender, we inspire self-discovery, nurture talent, and celebrate life with a special focus on empowering youth."
+  img: about-home.webp
+  alt: "Maa Chinmayi with the URise team on stage"
+  stats:
+    - {num: 2530, l: "Students"}
+    - {num: 5560, l: "Diploma holders"}
+    - {num: 65, l: "Associates"}
+    - {num: 28, l: "Years of experience"}
+videos:
+  - {id: DkbqbZGEH5s, title: "URise Utsav – A celebration of Indian classical music, dance & culture"}
+  - {id: ablGjSjhWng, title: "Kalarpan 2023 | Annual Day Celebrations"}
+  - {id: x37UqPn6CYc, title: "URise Utsav | Musical Memories | An Alumni Presentation"}
+  - {id: 7-t6TB_4Nw0, title: "Bharatanatyam Beyond Borders – Teaser"}
+  - {id: AJq_cddl4V8, title: "Arangetram Diaries"}
+testimonials:
+  - who: "Mao Wen Man (Purna)"
+    role: "Student, China"
+    text: "In 2020, I went to India for the first time to take part in a yoga instructor training course in Ashram and it was during this course that I met Anjana and the sight of her dancing set my heart on fire with the crazy idea of learning Bharatanatyam. And fortunately, Anjana is not only a dancer but also a teacher. She teaches with a sense of justice and power and very carefully corrects my most subtle mistakes. Learning Bharatanatyam with Anjana and the foundation is a great blessing for me."
+  - who: "Sachin Jain"
+    role: "Parent"
+    text: "We have been associated with the URise India Foundation for 10+ years. Anjana is a very committed and hardworking Bharatanatyam teacher. She strives to create perfection in her students both for Nritta and Abhinaya. She is a great choreographer and creates mesmerizing performances for both solo and group performances. We could see how Anjana transformed our daughters into professional Bharatanatyam dancers. All the hard work towards the perfection of Arangetram that my daughters put in is helping them prepare for their JEE exams. Thank you Anjana and URise India Foundation."
+  - who: "Kavya Kasinathan"
+    role: "Student"
+    text: "I have been a part of URise from my childhood days and the teachings of Maa Chinmayi have been an integral part of my growing years. It is a world that opens each student's eyes to understanding every nuance of music and guides us to better deliverance. It is an institution par excellence that creates a complete individual, moulding each variety of clay into fine sculptures."
+  - who: "Deepak Jason"
+    role: "Student"
+    text: "Chinmayi ma'am is one of those wonderful gurus you meet for a brief period in the journey of life but leaves behind memories that last a lifetime. I was one of the few lucky ones to have witnessed the founding of this wonderful institution dedicated to the fine arts. Today, decades later, many young musicians and artists have blossomed under the guidance and tutelage of Maa Chinmayi."

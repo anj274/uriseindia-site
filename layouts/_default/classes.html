@@ -1,0 +1,25 @@
+{{ define "main" }}
+<section class="pagehead"><div class="wrap"><p class="crumb"><a href="/">Home</a> › Arts Academy</p><h1>{{ .Title }}</h1></div></section>
+<section><div class="wrap"><div class="prose intro">{{ .Content }}</div>
+  <p class="jump">{{ range .Params.groups }}<a href="#{{ .name | urlize }}">{{ .name }}</a>{{ end }}</p>
+</div></section>
+{{ range $gi, $g := .Params.groups }}
+<section id="{{ $g.name | urlize }}" class="{{ if modBool $gi 2 }}alt{{ end }}"><div class="wrap">
+  <h2 class="title">{{ $g.name }}</h2>
+  <div class="courses">
+  {{ range $g.courses }}
+    <article class="course">
+      {{ if .img }}<img class="cimg" src="{{ printf "img/%s" .img | relURL }}" alt="{{ .alt }}" {{ if eq .fit "contain" }}style="aspect-ratio:4/5;object-position:{{ .pos | default "center 35%" }}"{{ else if eq .fit "tall" }}style="aspect-ratio:4/5;object-position:center"{{ else }}style="object-position:{{ .pos | default "center 30%" }}"{{ end }} loading="lazy">{{ else }}<div class="blank cimg" aria-hidden="true"></div>{{ end }}
+      <div class="cbody">
+        <p class="who">{{ .who }}</p>
+        <h3>{{ .title }}</h3>
+        <ul class="meta"><li>{{ .levels }}</li>{{ with .mode }}<li>{{ . }}</li>{{ end }}</ul>
+        <details><summary>View course</summary><div class="prose">{{ .body | markdownify }}</div></details>
+      </div>
+    </article>
+  {{ end }}
+  </div>
+</div></section>
+{{ end }}
+<section class="cta"><div class="wrap"><h2>Ready to begin?</h2><p>Call <a href="tel:+919972611088">{{ site.Params.phone1 }}</a> or email <a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a> and our staff will guide you through enrolment.</p></div></section>
+{{ end }}

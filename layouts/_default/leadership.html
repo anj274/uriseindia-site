@@ -1,0 +1,10 @@
+{{ define "main" }}
+<section class="pagehead"><div class="wrap"><p class="crumb"><a href="/">Home</a> › {{ .Params.crumb }}</p><h1>{{ .Title }}</h1></div></section>
+<section><div class="wrap"><h2 class="title">{{ .Params.heading }}</h2></div></section>
+{{ range $i, $l := .Params.leaders }}
+<section class="leader{{ if modBool $i 2 }} alt flip{{ end }}" id="{{ $l.name | urlize }}"><div class="wrap split">
+  {{ with $l.img }}<img src="{{ printf "img/%s" . | relURL }}" alt="{{ $l.alt }}" loading="lazy" width="800" height="1000">{{ else }}<div class="blank" aria-hidden="true"></div>{{ end }}
+  <div><p class="role">{{ $l.role }}</p><h2>{{ $l.name }}</h2><div class="prose">{{ $l.bio | markdownify }}</div></div>
+</div></section>
+{{ end }}
+{{ end }}

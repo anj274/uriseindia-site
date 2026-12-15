@@ -1,0 +1,13 @@
+{{ define "main" }}
+<section class="pagehead"><div class="wrap"><p class="crumb"><a href="/">Home</a> › {{ .Params.crumb }}</p><h1>{{ .Title }}</h1></div></section>
+<section><div class="wrap">
+  <h2 class="title">{{ .Params.intro_title }}</h2>
+  <p class="vision">{{ .Params.intro }}</p>
+  {{ with .Params.img }}<img class="mv-img" src="{{ printf "img/%s" . | relURL }}" alt="{{ $.Params.img_alt }}" width="1280" height="853" loading="lazy">{{ end }}
+</div></section>
+<section class="alt"><div class="wrap">
+  <h2 class="title">{{ .Params.goals_title }}</h2>
+  <p class="lead">{{ .Params.goals_lead }}</p>
+  <ol class="goals">{{ range .Params.goals }}<li><p>{{ . }}</p></li>{{ end }}</ol>
+</div></section>
+{{ end }}

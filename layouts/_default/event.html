@@ -1,0 +1,11 @@
+{{ define "main" }}
+<section class="pagehead"><div class="wrap"><p class="crumb"><a href="/">Home</a> › <a href="{{ "/events/" | relURL }}">Events</a></p><h1>{{ .Title }}</h1><p class="tag">{{ .Params.tagline }}</p></div></section>
+{{ $bs := .Params.banners | default (slice "" "" "") }}<section class="evb" aria-label="{{ .Title }} banners"><div class="evb-track" tabindex="0">{{ range $i, $b := $bs }}<div class="evb-slide" aria-label="{{ add $i 1 }} of {{ len $bs }}">{{ $src := $b }}{{ $pos := "center" }}{{ $alt := printf "%s banner %d" $.Title (add $i 1) }}{{ if reflect.IsMap $b }}{{ $src = $b.img }}{{ $pos = $b.pos | default "center" }}{{ $alt = $b.alt | default $alt }}{{ end }}{{ $fit := "" }}{{ if reflect.IsMap $b }}{{ $fit = $b.fit | default "" }}{{ end }}{{ if $src }}<img class="evb-bg" src="{{ printf "img/%s" $src | relURL }}" alt="" aria-hidden="true"{{ if gt $i 0 }} loading="lazy"{{ end }}><img class="evb-ph{{ if eq $fit "contain" }} is-contain{{ end }}" src="{{ printf "img/%s" $src | relURL }}" alt="{{ $alt }}" width="2400" height="1600" style="object-position:{{ $pos }}"{{ if gt $i 0 }} loading="lazy"{{ end }}>{{ else }}<div class="blank evb-blank" aria-hidden="true"><span>Banner {{ add $i 1 }}</span></div>{{ end }}</div>{{ end }}</div>
+<div class="evb-ctrl"><button class="evb-prev" aria-label="Previous banner">‹</button><span class="evb-dots">{{ range $i, $b := $bs }}<button aria-label="Go to banner {{ add $i 1 }}" data-i="{{ $i }}"></button>{{ end }}</span><button class="evb-next" aria-label="Next banner">›</button></div></section>
+<section><div class="wrap evpage">
+  <aside>{{ with .Params.logo }}<img class="evlogo" src="{{ printf "img/%s" . | relURL }}" alt="{{ $.Title }} logo" width="200" height="200">{{ else }}<div class="evlogo ev-noimg" aria-hidden="true"></div>{{ end }}
+    <nav class="evnav" aria-label="Events">{{ range (where site.RegularPages "Section" "events").ByWeight }}<a href="{{ .RelPermalink }}"{{ if eq .RelPermalink $.RelPermalink }} aria-current="page"{{ end }}>{{ .Title }}</a>{{ end }}</nav>
+  </aside>
+  <article class="prose article">{{ .Content }}</article>
+</div></section>
+{{ end }}

@@ -1,0 +1,23 @@
+{{ define "main" }}
+<section class="pagehead"><div class="wrap"><p class="crumb"><a href="/">Home</a></p><h1>{{ .Title }}</h1><p class="tag">{{ .Params.tagline }}</p></div></section>
+<section class="pr-intro"><div class="wrap">
+  <p class="pr-eyebrow">{{ .Params.eyebrow }}</p>
+  <h2 class="pr-head">{{ .Params.headline }}</h2>
+  <p class="pr-lede">{{ .Params.lede }}</p>
+  {{ $pubs := slice }}{{ range .Params.items }}{{ $pubs = $pubs | append .pub }}{{ end }}{{ $pubs = $pubs | append .Params.featured.pub | uniq }}
+</div></section>
+{{ with .Params.featured }}<section class="pr-feat-wrap"><div class="wrap">
+  <figure class="pr-feat"><button class="pr-open" data-src="{{ printf "img/%s" .img | relURL }}" data-cap="{{ .pub }} · {{ .date }} — {{ .title }}" aria-label="Open clipping: {{ .title }}"><img src="{{ printf "img/%s" .img | relURL }}" alt="{{ .pub }} clipping: {{ .title }}" width="1800" height="900"></button>
+    <figcaption><p class="pr-badge">Featured · {{ .pub }}</p><h3>{{ .title }}</h3><p class="pr-date">{{ .date }}</p><p>{{ .text }}</p></figcaption></figure>
+</div></section>{{ end }}
+<section class="pr-grid-wrap"><div class="wrap">
+  <h2 class="title">From the archives</h2>
+  <div class="pr-filter" role="group" aria-label="Filter stories"><button aria-pressed="true" data-f="all">All</button>{{ range .Params.cats }}<button aria-pressed="false" data-f="{{ .key }}">{{ .name }}</button>{{ end }}</div>
+  <div class="pr-grid">{{ range .Params.items }}
+    <figure class="pr-card" data-cat="{{ .cat }}"><button class="pr-open" data-src="{{ printf "img/%s" .img | relURL }}" data-cap="{{ .pub }} · {{ .date }} — {{ .title }}" aria-label="Open clipping: {{ .title }}"><img src="{{ printf "img/%s" .img | relURL }}" alt="{{ .pub }} clipping: {{ .title }}" loading="lazy"></button>
+      <figcaption><span class="pr-pub">{{ .pub }}</span><b>{{ .title }}</b><span class="pr-date">{{ .date }}</span></figcaption></figure>{{ end }}
+  </div>
+  <p class="pr-note">Tap any clipping to read it in full. For press enquiries, write to us at <a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a>.</p>
+</div></section>
+<dialog class="pr-lb" id="pr-lb" aria-label="Press clipping"><button class="pr-x" data-close aria-label="Close">×</button><img alt=""><p class="pr-lbcap"></p></dialog>
+{{ end }}

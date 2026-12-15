@@ -1,0 +1,9 @@
+{{ define "main" }}
+<section class="pagehead"><div class="wrap"><p class="crumb"><a href="/">Home</a></p><h1>{{ .Title }}</h1></div></section>
+<section><div class="wrap">
+  <p class="lead">{{ .Content | plainify }}</p>
+  <ul class="ev evlist">{{ range .Pages.ByWeight }}
+    <li><a href="{{ .RelPermalink }}">{{ with .Params.logo }}<img src="{{ printf "img/%s" . | relURL }}" alt="" width="124" height="124" loading="lazy">{{ else }}<span class="ev-noimg" aria-hidden="true">{{ substr $.Title 0 0 }}</span>{{ end }}<strong>{{ .Title }}</strong><span>{{ .Params.tagline }}</span><span class="more">{{ .Summary | plainify | truncate 140 }}</span></a></li>
+  {{ end }}</ul>
+</div></section>
+{{ end }}

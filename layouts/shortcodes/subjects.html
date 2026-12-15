@@ -1,0 +1,1 @@
+<div class="subjects"><p class="sub-lead">The various subjects for which examinations are conducted are:</p>{{ range .Page.Params.subjects }}<div class="sub-grp"><h3>{{ .group }}</h3><ul>{{ range .items }}<li>{{ . }}</li>{{ end }}</ul></div>{{ end }}</div>
