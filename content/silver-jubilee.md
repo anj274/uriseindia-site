@@ -24,7 +24,7 @@ Adding to the grandeur of the celebrations, the music student alumni body came t
 
 ## Jugalbandhi Series – TARANG 2023
 
-<div class="blank photo" aria-hidden="true"></div>
+<img class="fullphoto" src="/img/jubilee-tarang-2023.webp" alt="Tarang 2023 poster, The Jugalbandi Series: vocal, dance and sitar duets" loading="lazy">
 
 On the morning of November 26th, the stage was set for TARANG, our flagship festival of Indian classical music and dance. This edition embraced the theme of Jugalbandhi, featuring extraordinary duets that brought together different art forms in a seamless and captivating dialogue. The performances explored rhythmic, melodic, and expressive conversations between Carnatic and Hindustani styles, Bharatanatyam and Kathak, and instrumental and vocal traditions.
 
