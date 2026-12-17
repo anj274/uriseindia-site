@@ -544,3 +544,24 @@ nav li.open>ul{display:block}
 .why-card h3::after{content:"";display:block;width:36px;height:2px;margin:10px auto 0;background:var(--gold)}
 .why-card p{margin:0 auto;max-width:28ch;color:var(--muted);line-height:1.6}
 @media(max-width:860px){.why-grid{grid-template-columns:1fr;max-width:440px;margin-left:auto;margin-right:auto}}
+
+/* Contact: follow our journey (v2) */
+.ct-social{background:radial-gradient(ellipse at 50% 0%,#7a3d05,#4e2102 55%,#2a1100);padding:72px 0 80px}
+.ct-social .title{color:#fff}
+.ct-social-lede{color:#f3e6cfcc}
+.ct-soc{gap:26px;max-width:1040px;margin:0 auto}
+.ct-s{--c:#e2a402;position:relative;background:#fffaf1;color:var(--ink);padding:40px 22px 30px;border-radius:16px;gap:4px;overflow:hidden;box-shadow:0 16px 36px #00000040;transition:transform .3s ease,box-shadow .3s}
+.ct-s::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:var(--c)}
+.ct-s:hover{transform:translateY(-8px);box-shadow:0 24px 48px #00000059}
+.ct-s.ig{--c:linear-gradient(90deg,#f58529,#dd2a7b,#8134af);background:#fffaf1}
+.ct-s.yt{--c:#e62117;background:#fffaf1}
+.ct-s.fb{--c:#1877f2;background:#fffaf1}
+.ct-ico{display:grid;place-items:center;width:78px;height:78px;border-radius:50%;margin-bottom:14px;color:#fff;background:var(--c);box-shadow:0 8px 20px #0000002e;transition:transform .35s ease}
+.ct-s:hover .ct-ico{transform:scale(1.08) rotate(-6deg)}
+.ct-s .ct-ico{color:#fff;font-size:inherit}.ct-ico svg{width:36px;height:36px}
+.ct-s b{font-size:1.7rem;color:var(--olive)}
+.ct-s span{color:var(--muted);opacity:1;font-size:.88rem}
+.ct-s em{font-style:normal;color:var(--ink);margin:12px 0 18px;line-height:1.5;max-width:26ch}
+.ct-go{font-style:normal;font-weight:700;font-size:.92rem;color:#fff;background:var(--olive);padding:9px 20px;border-radius:999px;transition:background .25s}
+.ct-s:hover .ct-go{background:var(--gold)}
+.ct-go span{color:inherit!important;font-size:inherit!important}
