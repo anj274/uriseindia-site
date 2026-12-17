@@ -8,7 +8,7 @@ banners:
   - {img: bpu-banner-1.webp, pos: "center 70%", alt: "A young Bharatanatyam dancer performing in front of the Bala Pratibha Utsav backdrop"}
   - {img: bpu-banner-2.webp, pos: "center 62%", alt: "Bala Pratibha Utsav participants holding their certificates and trophies"}
   - {img: bpu-banner-3.webp, pos: "center 55%", alt: "Children and families in the audience at Bala Pratibha Utsav"}
-weight: 4
+weight: 3
 ---
 
 Bala Prathiba Utsav (BPU)—one of India’s most sought-after Creative Arts Competition— is a flagship event of URise India Foundation, celebrating children’s talent through a diverse range of competitions from dawn to dusk.

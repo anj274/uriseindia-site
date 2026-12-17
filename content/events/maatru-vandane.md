@@ -8,7 +8,7 @@ banners:
   - {img: maatru-vandane-banner-1.webp, pos: "center 60%", alt: "A student washing her mother's feet with flower petals at Maatru Vandane"}
   - {img: maatru-vandane-banner-2.webp, pos: "center 50%", alt: "Rows of children offering flowers to their mothers at Maatru Vandane"}
   - {img: maatru-vandane-banner-3.webp, pos: "center 30%", alt: "A child offering flowers before a garlanded picture of Goddess Saraswati"}
-weight: 5
+weight: 6
 ---
 
 Worshipping God as a mother has been an inherent part of Indian culture, and we at URise India Foundation strive to preserve and promote our rich cultural heritage. An initiative towards this is the Maatru Vandane celebrations conducted annually during Dusshera.

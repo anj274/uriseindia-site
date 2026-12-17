@@ -60,31 +60,31 @@ disableKinds = ["taxonomy", "term", "RSS"]
   parent = "events"
   url = "/events/kalarpan/"
   pageRef = "/events/kalarpan"
-  weight = 2
+  weight = 4
 [[menus.main]]
   name = "Aradhana"
   parent = "events"
   url = "/events/aradhana/"
   pageRef = "/events/aradhana"
-  weight = 3
+  weight = 5
 [[menus.main]]
   name = "Bala Prathiba Utsav"
   parent = "events"
   url = "/events/bala-prathiba-utsav/"
   pageRef = "/events/bala-prathiba-utsav"
-  weight = 4
+  weight = 3
 [[menus.main]]
   name = "Maatru Vandane"
   parent = "events"
   url = "/events/maatru-vandane/"
   pageRef = "/events/maatru-vandane"
-  weight = 5
+  weight = 6
 [[menus.main]]
   name = "Edhita Workshops"
   parent = "events"
   url = "/events/edhita-workshops/"
   pageRef = "/events/edhita-workshops"
-  weight = 6
+  weight = 2
 [[menus.main]]
   name = "Arts Academy"
   identifier = "academy"

@@ -8,7 +8,7 @@ banners:
   - {img: aradhana-banner-1.webp, pos: "center 95%", alt: "Students singing with violin accompaniment at Thyagaraja Aradhane"}
   - {img: aradhana-banner-2.webp, pos: "center 80%", alt: "Musicians and students seated together for the Thyagaraja Aradhane recital"}
   - {img: aradhana-banner-3.webp, pos: "center 75%", alt: "Students and teachers standing together at the temple after Thyagaraja Aradhane"}
-weight: 3
+weight: 5
 ---
 
 If you are a Rasika unable to attend the Annual Aradhana Celebrations on Pushya Bahula Panchami in Thiruvaiyaru, this is for you!

@@ -8,7 +8,7 @@ banners:
   - {img: kalarpan-banner-1.webp, pos: "center 62%", alt: "Kalarpan performers with their certificates on stage"}
   - {img: kalarpan-banner-2.webp, pos: "center 55%", alt: "Young singers performing together at Kalarpan"}
   - {img: kalarpan-banner-3.webp, pos: "center 50%", alt: "Bharatanatyam dancers in a group pose under the Kalarpan banner"}
-weight: 2
+weight: 4
 ---
 
 Kalarpan is organised to celebrate the dedication, progress, and achievements of our students. It is a vibrant occasion filled with performances, felicitation, and festivity, where students not only showcase their talent but also receive well-earned recognition for their progress and achievements.

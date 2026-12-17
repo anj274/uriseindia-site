@@ -8,7 +8,7 @@ banners:
   - {img: edhita-banner-1.webp, alt: "Dancers seated in rows with hands in namaskara at an Edhita workshop"}
   - {img: edhita-banner-2.webp, alt: "Participants seated in a circle listening during an Edhita workshop"}
   - {img: edhita-banner-3.webp, alt: "A participant having her hair styled during the Edhita hair and makeup workshop"}
-weight: 6
+weight: 2
 workshops:
   - {when: "January 2026", title: "Hair & Makeup for Bharatanatyam Dancers", by: "Shri Nishant Aravinthankshan", cta: "Hear from our participants", link: "https://www.instagram.com/reel/DYAQJE-StCK/"}
   - {when: "May 2026", title: "Bharatanatyam Workshop", by: "Ms. Harinie Jeevitha", cta: "Watch the highlights", link: "https://www.instagram.com/reel/DbQpns0yZS1/"}
