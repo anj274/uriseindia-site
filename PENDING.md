@@ -54,7 +54,6 @@ A static site has no login, database or plugins, so most WordPress risks go away
 - [ ] The other 7 success-story numbers.
 - [ ] Keep the "Why URise" section?
 - [ ] Photo for the Mao testimonial.
-- [ ] The 3 blank Silver Jubilee photo spots.
 - [ ] Kalarpan date, and the "biannually" wording.
 - [ ] Are both centre addresses on the Contact page still current?
 - [ ] Names of the two dancers in the Edhita photo (for a caption).
