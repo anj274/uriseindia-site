@@ -18,7 +18,7 @@ The celebrations began with a heartfelt presentation by our students, showcasing
 
 ## Musical Memories – YouTube Musical Launch by the Alumni
 
-<div class="blank photo" aria-hidden="true"></div>
+<img class="fullphoto" src="/img/jubilee-musical-memories.webp" alt="URise music alumni in Kerala sarees with their guru, for the Musical Memories YouTube launch" loading="lazy">
 
 Adding to the grandeur of the celebrations, the music student alumni body came together for a special tribute—an exclusive YouTube musical launch directed by their Guru, Maa Chinmayi. This initiative celebrated the musical legacy that URise India Foundation has nurtured over the years. This digital offering ensured that the spirit of the Silver Jubilee reached rasikas across the globe.
 
