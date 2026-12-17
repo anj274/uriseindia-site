@@ -65,10 +65,8 @@
 
 <section class="why">
   <div class="wrap">
-    <p class="why-eye">What we stand for</p>
     <h2 class="title">Why URise India Foundation?</h2>
     <ol class="why-grid">{{ range $i, $w := $h.why }}<li class="why-card">
-      <span class="why-num">0{{ add $i 1 }}</span>
       <span class="why-ico">{{ index (slice `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 12c6 7 8 15 0 30-8-15-6-23 0-30z"/><path d="M32 42c-4-10-12-16-22-16 1 10 9 16 22 16z"/><path d="M32 42c4-10 12-16 22-16-1 10-9 16-22 16z"/><path d="M14 48h36"/><path d="M20 53h24"/></svg>` `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 10c5 6 6 11 0 18-6-7-5-12 0-18z"/><path d="M10 34h44c-2 10-10 16-22 16S12 44 10 34z"/><path d="M24 50l-3 6h22l-3-6"/></svg>` `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 46a18 18 0 0 1 36 0"/><path d="M8 52h48"/><path d="M32 10v20"/><path d="M24 18l8-8 8 8"/><path d="M12 28l4 3M52 28l-4 3"/></svg>`) (mod $i 3) | safeHTML }}</span>
       <h3>{{ $w.title }}</h3>
       <p>{{ $w.text }}</p>

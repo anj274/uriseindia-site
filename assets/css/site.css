@@ -533,19 +533,14 @@ nav .sub-btn::after{content:" ▾";font-size:11px}
 nav li.open>ul{display:block}
 @media(max-width:1060px){nav .sub-btn{cursor:default;padding:10px 16px;color:#f3d79b;font-size:13px;letter-spacing:.12em;text-transform:uppercase}nav .sub-btn::after{content:none}}
 
-/* Why URise: pillars */
-.why{background:radial-gradient(ellipse at 50% 0%,#7a3d05 0%,#4e2102 45%,#2a1100 100%);color:#f3e6cf;position:relative;overflow:hidden}
-.why::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 15% 80%,#e2a40222,transparent 40%),radial-gradient(circle at 85% 20%,#e2a4021f,transparent 40%);pointer-events:none}
-.why .wrap{position:relative}
-.why-eye{text-align:center;font-family:var(--script);color:var(--gold-lt);font-size:26px;margin:0 0 4px}
-.why .title{color:#fff}
-.why-grid{list-style:none;padding:0;margin:44px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
-.why-card{position:relative;text-align:center;padding:44px 28px 36px;border-radius:14px;background:linear-gradient(180deg,#ffffff12,#ffffff05);border:1px solid #e2a40255;box-shadow:0 18px 40px #0000004d;transition:transform .35s ease,border-color .35s,box-shadow .35s}
-.why-card:hover{transform:translateY(-8px);border-color:#e2a402;box-shadow:0 26px 50px #00000066}
-.why-num{position:absolute;top:10px;right:18px;font-family:var(--serif);font-style:italic;font-weight:600;font-size:56px;line-height:1;color:#e2a40233}
-.why-ico{display:grid;place-items:center;width:88px;height:88px;margin:0 auto 18px;border-radius:50%;background:radial-gradient(circle,#e2a40233,#e2a4020a 70%);border:1px solid #e2a40299}
-.why-ico svg{width:46px;height:46px;fill:none;stroke:#f0c46a;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.why-card h3{font-family:var(--serif);font-weight:700;font-size:clamp(30px,3vw,40px);letter-spacing:.04em;margin:0 0 10px;background:linear-gradient(90deg,#f0c46a,#e2a402,#f7dc96);-webkit-background-clip:text;background-clip:text;color:transparent}
-.why-card h3::after{content:"";display:block;width:40px;height:2px;margin:12px auto 0;background:var(--gold)}
-.why-card p{margin:0 auto;max-width:28ch;font-size:16.5px;line-height:1.6;color:#f3e6cfdd}
+/* Why URise: pillars (light) */
+.why{background:var(--paper)}
+.why-grid{list-style:none;padding:0;margin:40px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.why-card{text-align:center;padding:36px 26px 32px;border-radius:12px;background:#fff;border-top:4px solid var(--gold);box-shadow:0 10px 30px #4e210214;transition:transform .3s ease,box-shadow .3s}
+.why-card:hover{transform:translateY(-6px);box-shadow:0 18px 40px #4e210226}
+.why-ico{display:grid;place-items:center;width:72px;height:72px;margin:0 auto 14px;border-radius:50%;background:#d0940214}
+.why-ico svg{width:40px;height:40px;fill:none;stroke:var(--gold);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.why-card h3{font-family:var(--serif);font-weight:700;font-size:clamp(30px,2.8vw,36px);color:var(--maroon);margin:0 0 8px;letter-spacing:.02em}
+.why-card h3::after{content:"";display:block;width:36px;height:2px;margin:10px auto 0;background:var(--gold)}
+.why-card p{margin:0 auto;max-width:28ch;color:var(--muted);line-height:1.6}
 @media(max-width:860px){.why-grid{grid-template-columns:1fr;max-width:440px;margin-left:auto;margin-right:auto}}
