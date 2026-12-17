@@ -12,7 +12,7 @@ The event brought together stalwarts of the arts, young talents, and passionate 
 
 ## A Heartfelt Presentation by the Students of URise
 
-<div class="blank photo" aria-hidden="true"></div>
+<img class="fullphoto" src="/img/jubilee-students.webp" alt="URise Bharatanatyam students in a group pose on stage" loading="lazy">
 
 The celebrations began with a heartfelt presentation by our students, showcasing their dedication and training. Their performances, filled with grace and precision, reflected the academy’s rich legacy and the deep bond of the Guru-Shishya tradition.
 
