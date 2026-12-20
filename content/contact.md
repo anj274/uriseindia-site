@@ -5,7 +5,7 @@ layout: contact
 tagline: "We would love to hear from you"
 eyebrow: "Let's talk"
 headline: "Every great performance begins with a conversation"
-lede: "Whether you want to enrol in a class, take an exam, invite our dance company or simply say hello, our team is happy to help. Call us, write to us, or drop in at our centre."
+lede: "Whether you want to enrol in a class, take an exam or simply say hello, our team is happy to help. Call us, write to us, or drop in at our centre."
 phone: "+91 99726 11088"
 phone_link: "+919972611088"
 map_link: "https://share.google/hKaxyAVMd9acR9kBV"
