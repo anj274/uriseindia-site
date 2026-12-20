@@ -30,8 +30,9 @@ jobs:
       - id: pages
         uses: actions/configure-pages@v5
       - name: Build
-        # Use whatever address Pages serves the site at (github.io now, uriseindia.com once the custom domain is set).
-        run: hugo --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
+        # Builds for https://uriseindia.com/ (baseURL in hugo.toml). Asset and page links are
+        # root-relative, so they load over whichever scheme the page itself uses.
+        run: hugo --minify
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ./public

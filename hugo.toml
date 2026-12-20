@@ -2,8 +2,6 @@ baseURL = "https://uriseindia.com/"
 languageCode = "en-in"
 title = "URise India Foundation"
 disableKinds = ["taxonomy", "term", "RSS"]
-# Make every root-relative link absolute, so the site also works when served from a sub-path (e.g. the github.io address).
-canonifyURLs = true
 
 [params]
   tagline = "Fostering the future of Indian classical arts"
