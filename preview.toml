@@ -1,0 +1,4 @@
+# Used only for the claude.ai preview: relative links, page.html file names
+relativeURLs = true
+uglyURLs = true
+baseURL = "/"

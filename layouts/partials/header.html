@@ -1,0 +1,19 @@
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="bar">
+    <a class="brand" href="{{ "/" | relURL }}" aria-label="URise India Foundation home">
+      <img src="{{ "img/logo-light.png" | relURL }}" alt="URise India Foundation" width="335" height="200">
+    </a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main">
+      <ul>
+      {{ range site.Menus.main }}
+        <li{{ if .HasChildren }} class="has-sub"{{ end }}>
+          {{ if .HasChildren }}<button type="button" class="sub-btn" aria-haspopup="true" aria-expanded="false">{{ .Name }}</button>{{ else }}<a href="{{ .URL }}">{{ .Name }}</a>{{ end }}
+          {{ if .HasChildren }}<ul>{{ range .Children }}<li><a href="{{ .URL }}">{{ .Name }}</a></li>{{ end }}</ul>{{ end }}
+        </li>
+      {{ end }}
+      </ul>
+    </nav>
+  </div>
+</header>

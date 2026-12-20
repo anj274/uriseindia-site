@@ -1,0 +1,11 @@
+{{ define "main" }}
+<section class="pagehead"><div class="wrap"><p class="crumb"><a href="/">Home</a></p><h1>{{ .Title }}</h1><p class="tag">{{ .Params.tagline }}</p></div></section>
+<section class="pr-intro"><div class="wrap">
+  <p class="pr-eyebrow">{{ .Params.eyebrow }}</p>
+  <h2 class="pr-head">{{ .Params.headline }}</h2>
+  <div class="pr-lede">{{ .Content }}</div>
+</div></section>
+<section class="hub-wrap"><div class="wrap"><ul class="hub hub-{{ len .Params.cards }}">{{ range $i, $c := .Params.cards }}
+  <li><a href="{{ $c.link | relURL }}"><span class="hub-n">0{{ add $i 1 }}</span><b>{{ $c.title }}</b><span class="hub-t">{{ $c.text }}</span><span class="hub-go">Explore <span aria-hidden="true">→</span></span></a></li>{{ end }}
+</ul></div></section>
+{{ end }}

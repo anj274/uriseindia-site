@@ -1,0 +1,118 @@
+{{ define "main" }}{{ $h := site.Data.home }}
+<div class="pop" id="pop" hidden role="dialog" aria-modal="true" aria-labelledby="pop-t">
+  <div class="pop-box">
+    <button class="pop-x" aria-label="Close">×</button>
+    <img src="{{ "img/logo-dark.png" | relURL }}" alt="" width="334" height="200">
+    <p class="script">A new identity, a bigger vision</p>
+    <h2 id="pop-t">URise Vedic Sangeetha Academy is now URise India Foundation!</h2>
+    <p>After 25 years, UVSA has become URise India Foundation, a Section 8 company, led by Anjana Ramesh Sarma with founder Maa Chinmayi.</p>
+    <a class="btn" href="{{ $h.rebrand.link }}">Click to know more</a>
+  </div>
+</div>
+<section class="hero" aria-roledescription="carousel" aria-label="Highlights">
+  <div class="slides" tabindex="0">
+  {{ range $i, $b := $h.banners }}
+    <div class="slide cap-{{ $b.side | default "right" }}{{ if eq $b.fit "cover" }} fit-cover{{ end }}" id="slide-{{ $i }}" aria-label="{{ add $i 1 }} of {{ len $h.banners }}">
+      <img class="slide-bg" src="{{ printf "img/%s" $b.img | relURL }}" alt="" aria-hidden="true"{{ if gt $i 0 }} loading="lazy"{{ end }}>
+      <img class="slide-ph" src="{{ printf "img/%s" $b.img | relURL }}" alt="{{ $b.alt }}" style="--pos:{{ $b.pos | default "center" }}" {{ if gt $i 0 }}loading="lazy"{{ else }}fetchpriority="high"{{ end }} width="2000" height="1333">
+      <div class="cap">{{ with $b.eyebrow }}<p class="cap-eye">{{ . }}</p>{{ end }}{{ $t := $b.title }}{{ if $b.lead }}{{ $t = printf "<span class=\"cap-lead\">%s</span> <em>%s</em>" $b.lead $b.accent | safeHTML }}{{ end }}{{ if eq $i 0 }}<h1>{{ $t }}</h1>{{ else }}<p class="h1">{{ $t }}</p>{{ end }}{{ if or $b.cta $b.cta2 }}<div class="cap-btns">{{ with $b.cta }}<a class="btn cap-btn" href="{{ .link | relURL }}">{{ .text }} <span aria-hidden="true">→</span></a>{{ end }}{{ with $b.cta2 }}<a class="btn cap-btn" href="{{ .link | relURL }}">{{ .text }} <span aria-hidden="true">→</span></a>{{ end }}</div>{{ end }}</div>
+    </div>
+  {{ end }}
+  </div>
+  <div class="ctrl"><button class="prev" aria-label="Previous slide">‹</button><span class="dots">{{ range $i, $b := $h.banners }}<button aria-label="Go to slide {{ add $i 1 }}" data-i="{{ $i }}"></button>{{ end }}</span><button class="next" aria-label="Next slide">›</button></div>
+</section>
+
+<section class="rebrand">
+  <div class="wrap">
+    <div><h2>{{ $h.rebrand.title }}</h2><p>{{ $h.rebrand.sub }}</p></div>
+    <a class="btn" href="{{ $h.rebrand.link }}">Click to know more</a>
+  </div>
+</section>
+
+<section class="jubilee">
+  <div class="wrap split">
+    {{ with $h.jubilee.img }}<figure class="jimg"><img src="{{ printf "img/%s" . | relURL }}" alt="{{ $h.jubilee.alt }}" loading="lazy" width="1200" height="800"></figure>{{ else }}<div class="blank" aria-hidden="true"></div>{{ end }}
+    <div>
+      <p class="script">Celebrating 25 glorious years</p>
+      <h2>{{ $h.jubilee.title }}</h2>
+      <p class="jdate">{{ $h.jubilee.date }}</p>
+      <p>{{ $h.jubilee.sub }}</p>
+      {{ with $h.jubilee.quote }}<blockquote class="jq">“{{ . }}”<cite>{{ $h.jubilee.quote_by }}</cite></blockquote>{{ end }}
+      <a class="btn" href="{{ $h.jubilee.link }}">Click to read the highlights!</a>
+    </div>
+  </div>
+</section>
+
+<section class="padma">
+  <div class="wrap split rev">
+    <div><p class="script">{{ $h.padma.pre }}</p><h2>{{ $h.padma.title }}</h2><p>{{ $h.padma.text }}</p></div>
+    <img src="{{ "img/padma.webp" | relURL }}" alt="Dr. Padma Subrahmanyam with Maa Chinmayi" loading="lazy" width="708" height="445">
+  </div>
+</section>
+
+<section class="events">
+  <div class="wrap">
+    <h2 class="title">Our events</h2>
+    <ul class="ev">
+    {{ range $h.events }}
+      <li><a href="{{ .link }}">
+        {{ if .img }}<img src="{{ printf "img/%s" .img | relURL }}" alt="{{ .name }} logo" loading="lazy" width="124" height="124">{{ else }}<span class="ph round">New logo</span>{{ end }}
+        <strong>{{ .name }}</strong><span>{{ .tag }}</span></a></li>
+    {{ end }}
+    </ul>
+  </div>
+</section>
+
+<section class="why">
+  <div class="wrap">
+    <h2 class="title">Why URise India Foundation?</h2>
+    <ol class="why-grid">{{ range $i, $w := $h.why }}<li class="why-card">
+      <span class="why-ico">{{ index (slice `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 12c6 7 8 15 0 30-8-15-6-23 0-30z"/><path d="M32 42c-4-10-12-16-22-16 1 10 9 16 22 16z"/><path d="M32 42c4-10 12-16 22-16-1 10-9 16-22 16z"/><path d="M14 48h36"/><path d="M20 53h24"/></svg>` `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 10c5 6 6 11 0 18-6-7-5-12 0-18z"/><path d="M10 34h44c-2 10-10 16-22 16S12 44 10 34z"/><path d="M24 50l-3 6h22l-3-6"/></svg>` `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 46a18 18 0 0 1 36 0"/><path d="M8 52h48"/><path d="M32 10v20"/><path d="M24 18l8-8 8 8"/><path d="M12 28l4 3M52 28l-4 3"/></svg>`) (mod $i 3) | safeHTML }}</span>
+      <h3>{{ $w.title }}</h3>
+      <p>{{ $w.text }}</p>
+    </li>{{ end }}</ol>
+  </div>
+</section>
+
+<section class="about">
+  <div class="wrap">
+    <h2 class="title">About us</h2>
+    <p class="lead">{{ $h.about.lead }}</p>
+    <div class="split">
+      <img src="{{ printf "img/%s" $h.about.img | relURL }}" alt="{{ $h.about.alt }}" loading="lazy" width="580" height="387">
+      <div>
+        <p>{{ $h.about.text }}</p>
+        <ul class="stats">{{ range $h.about.stats }}<li><b >{{ .num }}</b><span>{{ .l }}</span></li>{{ end }}</ul>
+        <a class="btn" href="/about/mission-vision/">Our mission &amp; vision</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="videos">
+  <div class="wrap">
+    <h2 class="title">Watch us perform</h2>
+    <div class="vrow" tabindex="0">
+    {{ range $h.videos }}
+      <a class="vid" href="https://www.youtube.com/watch?v={{ .id }}" data-yt="{{ .id }}">
+        <span class="thumb" style="--t:url('https://i.ytimg.com/vi/{{ .id }}/hqdefault.jpg')"><span class="play" aria-hidden="true"></span></span>
+        <span class="vt">{{ .title }}</span>
+      </a>
+    {{ end }}
+    </div>
+    <div class="ctrl dark"><button class="vprev" aria-label="Previous videos">‹</button><button class="vnext" aria-label="Next videos">›</button></div>
+  </div>
+</section>
+
+<section class="testi">
+  <div class="wrap">
+    <h2 class="title">What our students say</h2>
+    <div class="trow" tabindex="0">
+    {{ range $h.testimonials }}
+      <figure><blockquote>{{ .text }}</blockquote><figcaption><span class="av" aria-hidden="true">{{ substr .who 0 1 }}</span><b>{{ .who }}</b> · {{ .role }}</figcaption></figure>
+    {{ end }}
+    </div>
+    <div class="ctrl"><button class="tprev" aria-label="Previous testimonial">‹</button><button class="tnext" aria-label="Next testimonial">›</button></div>
+  </div>
+</section>
+{{ end }}

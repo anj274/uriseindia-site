@@ -1,0 +1,17 @@
+{{ define "main" }}
+<section class="pagehead"><div class="wrap"><p class="crumb"><a href="/">Home</a></p><h1>{{ .Title }}</h1></div></section>
+<section><div class="wrap evpage cert">
+  <aside class="boards"><p class="role">Certifying boards</p><p><b>Bangiya Sangeet Parishad</b><br>Kolkata</p><p><b>Karnataka State Gangubai Hangal Music University</b><br>Mysore</p><p class="role">Registration</p><p>Opens in the first week of November</p><a class="btn" href="mailto:{{ site.Params.email }}">Write to us</a></aside>
+  <article class="prose article">{{ .Content }}</article>
+</div></section>
+<section class="alt" id="bookstore"><div class="wrap split">
+  {{ with .Params.books_img }}<img class="sipic" src="{{ printf "img/%s" . | relURL }}" alt="Sangeetha Sadhana books by URise" loading="lazy">{{ end }}
+  <div>
+    <h2>Look up our bookstore</h2>
+    <p>For the purpose of the examinations, we have the following books that the student can study from –</p>
+    <ul class="books">{{ range .Params.books }}<li>{{ . }}</li>{{ end }}</ul>
+    <p>Books on Carnatic music and Bharatanatyam theory are available for purchase. For more information, please contact our office.</p>
+    <p>For further inquiries about the examinations, please write to us at <a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a>.</p>
+  </div>
+</div></section>
+{{ end }}

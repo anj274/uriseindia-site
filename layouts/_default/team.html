@@ -1,0 +1,20 @@
+{{ define "main" }}
+<section class="pagehead"><div class="wrap"><p class="crumb"><a href="/">Home</a> › {{ .Params.crumb }}</p><h1>{{ .Title }}</h1></div></section>
+<section><div class="wrap">
+  <h2 class="title">Our team</h2>
+  <div class="team">
+  {{ range .Params.people }}
+    <article class="member">
+      {{ if .img }}<img class="av-photo" src="{{ printf "img/%s" .img | relURL }}" alt="{{ .name }}" width="240" height="240" loading="lazy">{{ else }}<div class="blank av-blank" aria-hidden="true"></div>{{ end }}
+      <p class="role">{{ .role }}</p>
+      <h3>{{ .name }}</h3>
+      <div class="prose">{{ $.Page.RenderString (dict "display" "block") .bio }}</div>
+    </article>
+  {{ end }}
+  </div>
+</div></section>
+{{ with .Params.others }}<section class="alt"><div class="wrap">
+  <h2 class="title">Board &amp; staff</h2>
+  <ul class="others">{{ range . }}<li><span>{{ .role }}</span><b>{{ .name }}</b></li>{{ end }}</ul>
+</div></section>{{ end }}
+{{ end }}

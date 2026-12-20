@@ -1,0 +1,132 @@
+baseURL = "https://uriseindia.com/"
+languageCode = "en-in"
+title = "URise India Foundation"
+disableKinds = ["taxonomy", "term", "RSS"]
+
+[params]
+  tagline = "Fostering the future of Indian classical arts"
+  description = "URise India Foundation (formerly URise Vedic Sangeetha Academy), Bengaluru: Bharatanatyam and Carnatic music classes, examinations, the URise Utsav festival and social initiatives since 1998."
+  phone1 = "+91 99726 11088"
+  phone2 = "+91 99002 04948"
+  email = "uvsabangalore@gmail.com"
+  instagram = "https://www.instagram.com/uvsabangalore/"
+  youtube = "https://www.youtube.com/@UriseVedicSangeethaAcademy"
+  facebook = "https://www.facebook.com/uvsabangalore"
+
+[[menus.main]]
+  name = "About Us"
+  identifier = "about"
+  url = "/about/"
+  pageRef = "/about"
+  weight = 1
+[[menus.main]]
+  name = "Mission & Vision"
+  parent = "about"
+  url = "/about/mission-vision/"
+  pageRef = "/about/mission-vision"
+  weight = 1
+[[menus.main]]
+  name = "Leadership"
+  parent = "about"
+  url = "/about/leadership/"
+  pageRef = "/about/leadership"
+  weight = 2
+[[menus.main]]
+  name = "Meet the team"
+  parent = "about"
+  url = "/about/team/"
+  pageRef = "/about/team"
+  weight = 3
+[[menus.main]]
+  name = "Our Story"
+  parent = "about"
+  url = "/about/our-story/"
+  pageRef = "/about/our-story"
+  weight = 4
+[[menus.main]]
+  name = "Events"
+  identifier = "events"
+  url = "/events/"
+  pageRef = "/events"
+  weight = 2
+[[menus.main]]
+  name = "URise Utsav (Formerly TARANG)"
+  parent = "events"
+  url = "/events/urise-utsav/"
+  pageRef = "/events/urise-utsav"
+  weight = 1
+[[menus.main]]
+  name = "Kalarpan"
+  parent = "events"
+  url = "/events/kalarpan/"
+  pageRef = "/events/kalarpan"
+  weight = 4
+[[menus.main]]
+  name = "Aradhana"
+  parent = "events"
+  url = "/events/aradhana/"
+  pageRef = "/events/aradhana"
+  weight = 5
+[[menus.main]]
+  name = "Bala Prathiba Utsav"
+  parent = "events"
+  url = "/events/bala-prathiba-utsav/"
+  pageRef = "/events/bala-prathiba-utsav"
+  weight = 3
+[[menus.main]]
+  name = "Maatru Vandane"
+  parent = "events"
+  url = "/events/maatru-vandane/"
+  pageRef = "/events/maatru-vandane"
+  weight = 6
+[[menus.main]]
+  name = "Edhita Workshops"
+  parent = "events"
+  url = "/events/edhita-workshops/"
+  pageRef = "/events/edhita-workshops"
+  weight = 2
+[[menus.main]]
+  name = "Arts Academy"
+  identifier = "academy"
+  url = "/academy/"
+  pageRef = "/academy"
+  weight = 3
+[[menus.main]]
+  name = "Classes"
+  parent = "academy"
+  url = "/academy/classes/"
+  pageRef = "/academy/classes"
+  weight = 1
+[[menus.main]]
+  name = "Success Stories"
+  parent = "academy"
+  url = "/academy/success-stories/"
+  pageRef = "/academy/success-stories"
+  weight = 2
+[[menus.main]]
+  name = "Social Initiative"
+  url = "/social-initiative/"
+  pageRef = "/social-initiative"
+  weight = 5
+[[menus.main]]
+  name = "Get Certified"
+  url = "/get-certified/"
+  pageRef = "/get-certified"
+  weight = 6
+[[menus.main]]
+  name = "Press"
+  url = "/press/"
+  pageRef = "/press"
+  weight = 7
+[[menus.main]]
+  name = "Gallery"
+  url = "/gallery/"
+  weight = 8
+[[menus.main]]
+  name = "Contact"
+  url = "/contact/"
+  pageRef = "/contact"
+  weight = 9
+
+[markup.goldmark.renderer]
+  unsafe = true

@@ -1,0 +1,19 @@
+{{ define "main" }}
+<section class="pagehead"><div class="wrap"><p class="crumb"><a href="/">Home</a> › About Us</p><h1>{{ .Title }}</h1></div></section>
+<section class="story">
+  <div class="wrap split">
+    <div class="prose">{{ .Content }}</div>
+    {{ with .Params.image }}<img src="{{ . | relURL }}" alt="Maa Chinmayi with URise students, teachers and families" loading="lazy" class="story-img">{{ else }}<div class="ph" role="img" aria-label="Our Story photo (to be supplied)">Our Story photo<br><small>OUR STORY, to be supplied</small></div>{{ end }}
+  </div>
+</section>
+{{ with .Params.timeline }}
+<section class="tl-band"><div class="wrap">
+  <h2 class="title">Our journey</h2>
+  <ol class="jt">{{ range . }}<li><span class="jt-dot" aria-hidden="true"></span><div class="jt-card"><b class="jt-year">{{ .year }}</b>{{ with .tag }}<span class="jt-tag">{{ . }}</span>{{ end }}<p>{{ .text }}</p></div></li>{{ end }}</ol>
+</div></section>{{ end }}
+{{ with .Params.milestones }}
+<section><div class="wrap">
+  <h2 class="title">Since 1998, URise India Foundation has…</h2>
+  <ul class="ms">{{ range . }}<li><b>{{ .num }}</b><p>{{ .text }}</p></li>{{ end }}</ul>
+</div></section>{{ end }}
+{{ end }}

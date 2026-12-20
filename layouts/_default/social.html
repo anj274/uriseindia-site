@@ -1,0 +1,41 @@
+{{ define "main" }}
+<section class="pagehead"><div class="wrap"><p class="crumb"><a href="/">Home</a></p><h1>{{ .Title }}</h1></div></section>
+<section><div class="wrap si-intro">
+  <div class="prose">{{ range .Params.intro }}<p>{{ . }}</p>{{ end }}</div>
+  {{ with .Params.img }}<img class="sipic sipic-wide" src="{{ printf "img/%s" . | relURL }}" alt="{{ $.Params.alt }}" loading="lazy">{{ else }}<div class="blank"></div>{{ end }}
+</div></section>
+<section class="alt"><div class="wrap">
+  <h2 class="title">Our initiatives</h2>
+  <ul class="sitoc">{{ range .Params.items }}<li><a href="#{{ .id }}"><b>{{ .title }}</b>{{ with .years }}<span>{{ . }}</span>{{ end }}</a></li>{{ end }}</ul>
+</div></section>
+<section><div class="wrap">
+{{ range .Params.items }}
+  <article class="si" id="{{ .id }}">
+    <div class="si-h"><h2>{{ .title }}</h2>{{ with .years }}<span class="yr">{{ . }}</span>{{ end }}</div>
+    <div class="si-b">
+      <div class="prose">{{ $.Page.RenderString (dict "display" "block") .body }}</div>
+      {{ with .lists }}{{ $l := . }}<button type="button" class="btn-list" data-open="dlg-lists">View the list of awardees</button>
+      <dialog class="aw-dlg" id="dlg-lists" aria-labelledby="dlg-t-lists">
+        <div class="aw-head"><div><p class="aw-kicker">URise India Foundation</p><h3 id="dlg-t-lists">Surabhi awardees, 2023</h3></div><button type="button" class="aw-x" data-close aria-label="Close">×</button></div>
+        <div class="aw-body">
+          <nav class="sb-tabs" aria-label="Award categories">{{ range $k, $g := $l }}<a href="#sb-{{ $k }}">{{ $g.name }} <span>{{ len $g.people }}</span></a>{{ end }}</nav>
+          {{ range $k, $g := $l }}<section class="sb-cat" id="sb-{{ $k }}">
+            <div class="sb-h"><h4>{{ $g.name }}</h4><span class="sb-n">{{ len $g.people }} awardees</span></div>
+            <ol class="sb-names">{{ range $g.people }}<li>{{ . }}</li>{{ end }}</ol>
+          </section>{{ end }}
+        </div>
+      </dialog>{{ end }}
+      {{ with .awardees }}<button type="button" class="btn-list" data-open="dlg-{{ $.Scratch.Get "x" }}{{ len . }}">View the list of awardees</button>
+      <dialog class="aw-dlg" id="dlg-{{ $.Scratch.Get "x" }}{{ len . }}" aria-labelledby="dlg-t-{{ len . }}">
+        <div class="aw-head"><div><p class="aw-kicker">URise India Foundation</p><h3 id="dlg-t-{{ len . }}">Taranga Ratna awardees, 2003 – 2025</h3></div><button type="button" class="aw-x" data-close aria-label="Close">×</button></div>
+        <div class="aw-body"><table class="aw-tbl"><thead><tr><th scope="col">Year</th><th scope="col">Taranga Gana Kala Ratna</th><th scope="col">Taranga Nruthya Kala Ratna</th></tr></thead><tbody>
+        {{ range . }}<tr><th scope="row">{{ .year }}</th><td>{{ delimit .gana "<br>" | safeHTML }}</td><td>{{ delimit .nruthya "<br>" | safeHTML }}</td></tr>{{ end }}
+        </tbody></table></div>
+      </dialog>{{ end }}
+      {{ with .listnote }}<p class="note">{{ . }}</p>{{ end }}
+      {{ if .img }}<img class="si-ph si-img" src="{{ printf "img/%s" .img | relURL }}" alt="{{ .alt }}" loading="lazy">{{ else if not (or .lists .noimg .awardees) }}<div class="blank si-ph" aria-hidden="true"></div>{{ end }}
+    </div>
+  </article>
+{{ end }}
+</div></section>
+{{ end }}

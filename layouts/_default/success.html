@@ -1,0 +1,27 @@
+{{ define "main" }}
+<section class="pagehead"><div class="wrap"><p class="crumb"><a href="/">Home</a> › Arts Academy</p><h1>{{ .Title }}</h1></div></section>
+<section><div class="wrap"><div class="prose intro">{{ .Content }}</div>
+  <ul class="ms">{{ range .Params.stats }}<li><b>{{ .num }}</b><p>{{ .text }}</p></li>{{ end }}</ul>
+</div></section>
+<section class="alt" id="arangetrams"><div class="wrap">
+  <h2 class="title">Arangetrams of URise</h2>
+  <p class="lead">An Arangetram is the debut solo performance of a Bharatanatyam student, marking the culmination of years of rigorous training and the transition from student to performer. We aim for our students to complete their Arangetram before the 10th grade, so they can focus on academics after this milestone.</p>
+  <ul class="arg">{{ range .Params.arangetrams }}
+    <li>{{ if .img }}<img class="cimg" src="{{ printf "img/%s" .img | relURL }}" alt="{{ .who }} at the Arangetram" style="aspect-ratio:4/3;object-position:{{ .pos | default "center" }}" loading="lazy">{{ else }}<div class="blank cimg" aria-hidden="true"></div>{{ end }}<h3>{{ .who }}</h3>{{ with .date }}<p class="when">{{ . }}</p>{{ end }}{{ with .guest }}<p>Chief Guest: {{ . }}</p>{{ end }}</li>
+  {{ end }}</ul>
+</div></section>
+<section id="beyond-borders"><div class="wrap">
+  <h2 class="title">Bharatanatyam Beyond Borders</h2>
+    <div class="prose bb">
+      <p>This is the extraordinary story of Mao, a passionate young dancer from China who journeyed all the way to India to immerse herself in the nuances of Bharatanatyam. Despite numerous hurdles, Mao defied the odds to complete her Bharatanatyam Arangetram under the expert guidance of her teacher, Anjana Ramesh Sarma. Her success wasn’t just a personal milestone—it became a historic moment for the entire dance community in India. Together, the Guru and Shishya made a bold statement to the world: dance transcends caste, language, and race, and is a beautiful medium to spread peace and unity. Mao’s journey has become a powerful example of how dance can redefine boundaries.</p>
+      {{ with .Params.bb_photo1 }}<img class="bb-photo" src="{{ printf "img/%s" . | relURL }}" alt="{{ $.Params.bb_alt1 }}" loading="lazy">{{ else }}<div class="blank bb-photo" aria-hidden="true"></div>{{ end }}
+      <p>It all began in January 2020, when Mao came to India for a yoga retreat. It was during this retreat that she first saw Anjana’s mesmerizing Bharatanatyam performance. Captivated by its grace and depth, Mao was introduced to a dance form she had never known. She couldn’t have imagined then that exactly two years later, she would be performing her own Arangetram.</p>
+      <p>Determined to learn, Mao planned to study the basics of Bharatanatyam before returning to China in March 2020. But as fate would have it, the Covid-19 pandemic kept her in India. Rather than seeing this as a setback, Mao saw it as an opportunity. She moved closer to Anjana’s home and, with relentless focus, began to learn the dance form, dedicating herself fully to the craft. During the first two lockdowns, Mao made remarkable progress, and by the time restrictions eased, she had learned an entire margam—a full Bharatanatyam repertoire.</p>
+      <p>With no turning back, the decision to organize her Arangetram was made. The Arangetram was a resounding success and an unforgettable experience for the audiences. A special moment during the arangetram was when Mao’s 5-year-old daughter, ‘Wang Fanxi’, also a Bharatanatyam student under Anjana’s guidance, performed an Alaripu on stage. The sight of the mother-daughter duo taking the stage for the first time together was truly inspiring, a symbol of their collective dedication and love for the art and Indian culture.</p>
+      {{ with .Params.bb_photo2 }}<img class="bb-photo bb-tall" src="{{ printf "img/%s" . | relURL }}" alt="{{ $.Params.bb_alt2 }}" loading="lazy">{{ else }}<div class="blank bb-photo" aria-hidden="true"></div>{{ end }}
+      <p>From that moment, Mao’s journey took off and there was no looking back. She was recognized by prestigious institutions like ICCR Bengaluru and ABHAI Chennai, earning opportunities to perform at their renowned events.</p>
+      <p>Had Mao known English, her journey might have been smoother, but it would not have been as deeply rewarding. In the face of language barriers, both teacher and student communicated through the universal language of dance, setting an inspiring example for the world to witness.</p>
+      <p><a class="btn" href="https://youtu.be/D0u2bmig4uQ" target="_blank" rel="noopener">Watch the teaser</a></p>
+    </div>
+</div></section>
+{{ end }}
