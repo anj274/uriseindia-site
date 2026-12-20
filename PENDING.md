@@ -13,8 +13,7 @@ Last updated: 15 Dec 2026
 ## 1. Pages still to build
 
 - [ ] Gallery
-- [ ] Dance Company: Who are we?
-- [ ] Dance Company: URise for corporates
+- [ ] Dance Company: Who are we? and URise for corporates (menu removed 20 Dec at Raghav's request; add it back later)
 
 ## 2. Free hosting (to discuss)
 
