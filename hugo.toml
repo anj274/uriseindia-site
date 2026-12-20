@@ -121,6 +121,7 @@ disableKinds = ["taxonomy", "term", "RSS"]
 [[menus.main]]
   name = "Gallery"
   url = "/gallery/"
+  pageRef = "/gallery"
   weight = 8
 [[menus.main]]
   name = "Contact"

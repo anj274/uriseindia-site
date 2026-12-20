@@ -566,3 +566,9 @@ nav li.open>ul{display:block}
 .ct-go{font-style:normal;font-weight:700;font-size:.92rem;color:#fff;background:var(--olive);padding:9px 20px;border-radius:999px;transition:background .25s}
 .ct-s:hover .ct-go{background:var(--gold)}
 .ct-go span{color:inherit!important;font-size:inherit!important}
+/* Coming-soon page (gallery) */
+.soon{text-align:center;padding:72px 0 88px}
+.soon .wrap{max-width:640px}
+.soon-eye{font:700 13px Mulish,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--maroon);margin:0 0 .6em}
+.soon h2{margin:0 0 .5em}
+.soon-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:1.6em 0}

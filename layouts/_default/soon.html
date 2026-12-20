@@ -1,0 +1,10 @@
+{{ define "main" }}
+<section class="pagehead"><div class="wrap"><p class="crumb"><a href="/">Home</a> › {{ .Title }}</p><h1>{{ .Title }}</h1></div></section>
+<section class="soon"><div class="wrap">
+  <p class="soon-eye">Coming soon</p>
+  <h2>We're putting our gallery together</h2>
+  <p>Photos and videos from URise Utsav, our workshops and our students' performances will be here shortly. Meanwhile, follow our journey on Instagram and YouTube.</p>
+  <p class="soon-btns"><a class="btn" href="{{ site.Params.instagram }}" target="_blank" rel="noopener">Instagram</a> <a class="btn" href="{{ site.Params.youtube }}" target="_blank" rel="noopener">YouTube</a></p>
+  <p><a href="{{ "/" | relURL }}">← Back to home</a></p>
+</div></section>
+{{ end }}
