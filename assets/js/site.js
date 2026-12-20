@@ -4,7 +4,7 @@ if(btn)btn.addEventListener('click',()=>{const o=nav.classList.toggle('open');bt
 function scroller(row,prev,next){
   if(!row)return;
   const step=()=>row.firstElementChild.getBoundingClientRect().width+parseFloat(getComputedStyle(row).columnGap||0);
-  prev&&prev.addEventListener('click',()=>row.scrollBy({left:-step(),behavior:'smooth'}));
+  prev&&prev.addEventListener('click',()=>row.scrollBy({left:row.scrollLeft<=4?row.scrollWidth:-step(),behavior:'smooth'}));
   next&&next.addEventListener('click',()=>row.scrollBy({left:row.scrollLeft+row.clientWidth>=row.scrollWidth-4?-row.scrollWidth:step(),behavior:'smooth'}));
   row.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();next.click()}if(e.key==='ArrowLeft'){e.preventDefault();prev.click()}});
 }

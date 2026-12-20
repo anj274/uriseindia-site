@@ -61,7 +61,8 @@ nav li:hover>ul,nav li:focus-within>ul{display:block}
 .cap h1,.cap .h1{font-size:clamp(32px,4.6vw,56px);color:#fff;margin:0}
 .cap::after{content:"";display:block;width:80px;height:2px;background:var(--gold);margin-top:20px}
 .ctrl{display:flex;justify-content:center;align-items:center;gap:12px;padding:14px}
-.hero .ctrl{position:absolute;bottom:0;left:0;right:0}
+.hero .ctrl{position:absolute;bottom:0;left:0;right:0;z-index:5;pointer-events:none}
+.hero .ctrl>*{pointer-events:auto}
 .ctrl>button{width:44px;height:44px;border-radius:50%;border:1px solid var(--gold);background:#0006;color:#fff;font-size:24px;line-height:1}
 .dots{display:flex;gap:8px}
 .dots button{width:12px;height:12px;border-radius:50%;border:1px solid #fff;background:transparent;padding:0}
