@@ -2,10 +2,15 @@
 {{ define "main" }}
 <section class="pagehead"><div class="wrap"><p class="crumb"><a href="/">Home</a></p><h1>{{ .Title }}</h1><p class="tag">{{ .Params.tagline }}</p></div></section>
 <section class="gal"><div class="wrap">
-  <div class="gal-rows">{{ range $i, $p := site.Data.gallery.photos }}{{ $img := resources.Get (printf "gallery/%s" $p.file) }}{{ if not $img }}{{ errorf "Gallery photo missing: assets/gallery/%s" $p.file }}{{ else }}
-    {{ $t := $img.Fit "1000x800 webp q80" }}
-    <button class="gal-item" style="--r:{{ printf "%.4f" (div (float $img.Width) $img.Height) }}" data-full="{{ $img.RelPermalink }}" data-cap="{{ $p.caption }}" aria-label="Open photo: {{ $p.caption }}"><img src="{{ $t.RelPermalink }}" width="{{ $t.Width }}" height="{{ $t.Height }}" alt="{{ $p.caption }}"{{ if gt $i 2 }} loading="lazy"{{ end }} decoding="async"><span class="gal-tcap"><span>{{ $p.caption }}</span></span></button>{{ end }}{{ end }}
-  </div>
+  <div class="gal-jump" role="navigation" aria-label="Gallery sections">{{ range site.Data.gallery.sections }}<a href="#{{ .id }}">{{ .name }}</a>{{ end }}</div>
+  {{ range $s, $sec := site.Data.gallery.sections }}
+  <section class="gal-sec" id="{{ .id }}" aria-labelledby="{{ .id }}-h">
+    <header><h2 id="{{ .id }}-h">{{ .name }}</h2>{{ with .note }}<p class="gal-note">{{ . }}</p>{{ end }}{{ with .text }}<p>{{ . }}</p>{{ end }}{{ if .link }}<a href="{{ .link | relURL }}">{{ .link_text }} →</a>{{ end }}</header>
+    <div class="gal-rows">{{ range .rows }}<div class="gal-row">{{ range . }}{{ $img := resources.Get (printf "gallery/%s" .file) }}{{ if not $img }}{{ errorf "Gallery photo missing: assets/gallery/%s" .file }}{{ else }}
+      {{ $t := $img.Fit "1000x800 webp q80" }}
+      <button class="gal-item{{ if gt $img.Width $img.Height }} is-wide{{ end }}" style="--r:{{ printf "%.4f" (div (float $img.Width) $img.Height) }}" data-full="{{ $img.RelPermalink }}" data-cap="{{ .caption }}" aria-label="Open photo: {{ .caption }}"><img src="{{ $t.RelPermalink }}" width="{{ $t.Width }}" height="{{ $t.Height }}" alt="{{ .caption }}"{{ if gt $s 0 }} loading="lazy"{{ end }} decoding="async"><span class="gal-tcap"><span>{{ .caption }}</span></span></button>{{ end }}{{ end }}</div>{{ end }}
+    </div>
+  </section>{{ end }}
   <p class="pr-note">Tap any photo to see it larger. For more, follow us on <a href="{{ site.Params.instagram }}" target="_blank" rel="noopener">Instagram</a> and <a href="{{ site.Params.youtube }}" target="_blank" rel="noopener">YouTube</a>.</p>
 </div></section>
 <dialog class="gal-lb" id="gal-lb" aria-label="Photo viewer">
