@@ -1,19 +1,11 @@
-{{/* Albums are the folders in assets/gallery/. Names and order come from data/gallery.yaml. */}}
+{{/* Photos, order and captions come from data/gallery.yaml; image files are in assets/gallery/. */}}
 {{ define "main" }}
 <section class="pagehead"><div class="wrap"><p class="crumb"><a href="/">Home</a></p><h1>{{ .Title }}</h1><p class="tag">{{ .Params.tagline }}</p></div></section>
-{{ $albums := site.Data.gallery.albums }}
 <section class="gal"><div class="wrap">
-  {{ if gt (len $albums) 1 }}<div class="pr-filter gal-filter" role="group" aria-label="Filter photos by album"><button aria-pressed="true" data-f="all">All</button>{{ range $albums }}<button aria-pressed="false" data-f="{{ .key }}">{{ .name }}</button>{{ end }}</div>{{ end }}
-  {{ range $a := $albums }}
-  <div class="gal-album" data-album="{{ .key }}">
-    {{ with .name }}<h2 class="title">{{ . }}</h2>{{ end }}{{ with .text }}<p class="lead">{{ . }}</p>{{ end }}
-    <div class="gal-rows">{{ range $i, $img := resources.Match (printf "gallery/%s/*" .key) }}
-      {{ $full := $img }}{{ if or (gt $img.Width 1800) (gt $img.Height 1800) }}{{ $full = $img.Fit "1800x1800 webp q82" }}{{ end }}
-      {{ $t := $img.Fit "900x640 webp q78" }}{{ $r := div (float $img.Width) $img.Height }}
-      {{ $cap := index ($a.captions | default dict) (path.BaseName $img.Name) }}
-      <button class="gal-item" style="--r:{{ printf "%.4f" $r }}" data-full="{{ $full.RelPermalink }}" data-cap="{{ $cap | default $a.name }}" aria-label="Open photo: {{ $cap | default (printf "%s, photo %d" $a.name (add $i 1)) }}"><img src="{{ $t.RelPermalink }}" width="{{ $t.Width }}" height="{{ $t.Height }}" alt="{{ $cap | default (printf "%s, photo %d" $a.name (add $i 1)) }}" loading="lazy" decoding="async"></button>{{ end }}
-    </div>
-  </div>{{ end }}
+  <div class="gal-rows">{{ range $i, $p := site.Data.gallery.photos }}{{ $img := resources.Get (printf "gallery/%s" $p.file) }}{{ if not $img }}{{ errorf "Gallery photo missing: assets/gallery/%s" $p.file }}{{ else }}
+    {{ $t := $img.Fit "1000x800 webp q80" }}
+    <button class="gal-item" style="--r:{{ printf "%.4f" (div (float $img.Width) $img.Height) }}" data-full="{{ $img.RelPermalink }}" data-cap="{{ $p.caption }}" aria-label="Open photo: {{ $p.caption }}"><img src="{{ $t.RelPermalink }}" width="{{ $t.Width }}" height="{{ $t.Height }}" alt="{{ $p.caption }}"{{ if gt $i 2 }} loading="lazy"{{ end }} decoding="async"><span class="gal-tcap"><span>{{ $p.caption }}</span></span></button>{{ end }}{{ end }}
+  </div>
   <p class="pr-note">Tap any photo to see it larger. For more, follow us on <a href="{{ site.Params.instagram }}" target="_blank" rel="noopener">Instagram</a> and <a href="{{ site.Params.youtube }}" target="_blank" rel="noopener">YouTube</a>.</p>
 </div></section>
 <dialog class="gal-lb" id="gal-lb" aria-label="Photo viewer">
