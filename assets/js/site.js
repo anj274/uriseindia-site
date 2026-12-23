@@ -52,7 +52,7 @@ document.querySelectorAll('nav .sub-btn').forEach(b=>{const li=b.parentElement;b
 document.addEventListener('click',()=>document.querySelectorAll('nav li.open').forEach(x=>{x.classList.remove('open');x.querySelector('.sub-btn').setAttribute('aria-expanded','false')}));
 (()=>{const lb=document.getElementById('gal-lb');if(!lb)return;const im=lb.querySelector('img'),cp=lb.querySelector('.gal-cap'),ct=lb.querySelector('.gal-count');
 const items=[...document.querySelectorAll('.gal-item')];let i=0;
-const show=n=>{i=(n+items.length)%items.length;const b=items[i];im.src=b.dataset.full;im.alt=b.querySelector('img').alt;cp.textContent=b.dataset.cap;ct.textContent=(i+1)+' / '+items.length;
+const show=n=>{i=(n+items.length)%items.length;const b=items[i];im.src=b.dataset.full;im.alt=b.querySelector('img').alt;cp.textContent=b.dataset.cap;lb.querySelector('.gal-text').textContent=b.dataset.text;ct.textContent=(i+1)+' / '+items.length;
 [1,-1].forEach(d=>{new Image().src=items[(i+d+items.length)%items.length].dataset.full})};
 items.forEach(b=>b.addEventListener('click',()=>{show(items.indexOf(b));lb.showModal()}));
 lb.querySelector('.gal-prev').addEventListener('click',()=>show(i-1));lb.querySelector('.gal-next').addEventListener('click',()=>show(i+1));
@@ -61,7 +61,5 @@ lb.addEventListener('click',e=>{if(e.target===lb||e.target.tagName==='FIGURE'||e
 lb.addEventListener('close',()=>items[i]&&items[i].focus());
 let x=null;lb.addEventListener('touchstart',e=>{x=e.touches.length===1?e.touches[0].clientX:null},{passive:true});
 lb.addEventListener('touchend',e=>{if(x===null)return;const d=e.changedTouches[0].clientX-x;x=null;if(Math.abs(d)>45)show(d<0?i+1:i-1)});})();
-(()=>{const j=document.querySelector('.gal-jump');if(!j)return;const l=[...j.querySelectorAll('a')],e=l.map(a=>document.querySelector(a.getAttribute('href')));let c=-1;
-const f=()=>{let n=0;e.forEach((x,k)=>{if(x.getBoundingClientRect().top<innerHeight*.45&&(k===0||x.offsetTop>e[k-1].offsetTop))n=k});if(n===c)return;c=n;
-l.forEach((a,k)=>{const on=e[k].offsetTop===e[n].offsetTop;on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')});j.scrollTo({left:l[n].offsetLeft-j.clientWidth/2+l[n].offsetWidth/2,behavior:'smooth'})};
-addEventListener('scroll',()=>requestAnimationFrame(f),{passive:true});f()})();
+(()=>{const c=[...document.querySelectorAll('.gal-chips button')],t=[...document.querySelectorAll('.gal-item')];
+c.forEach(b=>b.addEventListener('click',()=>{c.forEach(x=>x.setAttribute('aria-pressed',x===b));t.forEach(x=>x.classList.toggle('is-off',!!b.dataset.e&&x.dataset.e!==b.dataset.e))}))})();
