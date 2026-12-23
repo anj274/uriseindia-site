@@ -50,3 +50,14 @@ document.querySelectorAll('.ct-form').forEach(f=>f.addEventListener('submit',e=>
 location.href='mailto:'+f.dataset.to+'?subject='+encodeURIComponent(d.get('subject'))+'&body='+encodeURIComponent(d.get('msg')+'\n\n'+d.get('name'))}));
 document.querySelectorAll('nav .sub-btn').forEach(b=>{const li=b.parentElement;b.addEventListener('click',e=>{e.stopPropagation();const o=!li.classList.contains('open');document.querySelectorAll('nav li.open').forEach(x=>{x.classList.remove('open');x.querySelector('.sub-btn').setAttribute('aria-expanded','false')});if(o){li.classList.add('open');b.setAttribute('aria-expanded','true')}})});
 document.addEventListener('click',()=>document.querySelectorAll('nav li.open').forEach(x=>{x.classList.remove('open');x.querySelector('.sub-btn').setAttribute('aria-expanded','false')}));
+(()=>{const lb=document.getElementById('gal-lb');if(!lb)return;const im=lb.querySelector('img'),cp=lb.querySelector('.gal-cap'),ct=lb.querySelector('.gal-count');
+const items=[...document.querySelectorAll('.gal-item')];let i=0;
+const show=n=>{i=(n+items.length)%items.length;const b=items[i];im.src=b.dataset.full;im.alt=b.querySelector('img').alt;cp.textContent=b.dataset.cap;ct.textContent=(i+1)+' / '+items.length;
+[1,-1].forEach(d=>{new Image().src=items[(i+d+items.length)%items.length].dataset.full})};
+items.forEach(b=>b.addEventListener('click',()=>{show(items.indexOf(b));lb.showModal()}));
+lb.querySelector('.gal-prev').addEventListener('click',()=>show(i-1));lb.querySelector('.gal-next').addEventListener('click',()=>show(i+1));
+lb.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(i+1);if(e.key==='ArrowLeft')show(i-1)});
+lb.addEventListener('click',e=>{if(e.target===lb||e.target.tagName==='FIGURE'||e.target.closest('[data-close]'))lb.close()});
+lb.addEventListener('close',()=>items[i]&&items[i].focus());
+let x=null;lb.addEventListener('touchstart',e=>{x=e.touches.length===1?e.touches[0].clientX:null},{passive:true});
+lb.addEventListener('touchend',e=>{if(x===null)return;const d=e.changedTouches[0].clientX-x;x=null;if(Math.abs(d)>45)show(d<0?i+1:i-1)});})();

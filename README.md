@@ -7,3 +7,4 @@
 - Cache busting: CSS and JS are built from `assets/` with a content hash in the filename, so each change gets a new URL. Keep scripts in `assets/js/`, not `static/`.
 - Images: `static/img/` (current ones are crops of old-site screenshots; replace with originals when supplied).
 - `preview-home.html` is a single-file preview (images inlined) used for the shared preview link.
+- Gallery: image files in `assets/gallery/`; order and captions in `data/gallery.yaml`.

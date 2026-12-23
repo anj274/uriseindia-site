@@ -1,0 +1,31 @@
+# Gallery photos, in the order they appear. Files live in assets/gallery/.
+# To add one: put the image there (up to about 1800 px) and add its file name and caption here.
+photos:
+  - file: bharatanatyam-arangetram-2023.webp
+    caption: "Bharatanatyam Arangetram 2023"
+  - file: padma-subrahmanyam-workshop.webp
+    caption: "Workshop by Dr. Padma Subrahmanyam"
+  - file: kathak-urise-utsav-2020.webp
+    caption: "Kathak dancer performing at URise Utsav 2020"
+  - file: annual-vocal-music-showcase.webp
+    caption: "Annual vocal music showcase of our students"
+  - file: bharatanatyam-arangetram-2022.webp
+    caption: "Bharatanatyam Arangetram 2022"
+  - file: urise-utsav-2018.webp
+    caption: "URise Utsav 2018"
+  - file: inauguration-1998.webp
+    caption: "Inauguration of URise India Foundation, 1998"
+  - file: honouring-parents-of-artists.webp
+    caption: "The first organisation to honor parents of artists. In frame: parents of Bharatanatyam dance artist Smt Meera Sreenarayanan"
+  - file: prathama-namana-2023.webp
+    caption: "Prathama Namana 2023"
+  - file: urise-utsav-2019-dancer.webp
+    caption: "URise Utsav 2019"
+  - file: kalarpan-2015.webp
+    caption: "Kalarpan 2015"
+  - file: urise-utsav-2019-group.webp
+    caption: "URise Utsav 2019"
+  - file: prathama-namana-2015.webp
+    caption: "Prathama Namana 2015"
+  - file: taranga-nruthya-kala-ratna-2019.webp
+    caption: "Taranga Nruthya Kala Ratna 2019"
