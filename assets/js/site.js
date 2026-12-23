@@ -61,5 +61,3 @@ lb.addEventListener('click',e=>{if(e.target===lb||e.target.tagName==='FIGURE'||e
 lb.addEventListener('close',()=>items[i]&&items[i].focus());
 let x=null;lb.addEventListener('touchstart',e=>{x=e.touches.length===1?e.touches[0].clientX:null},{passive:true});
 lb.addEventListener('touchend',e=>{if(x===null)return;const d=e.changedTouches[0].clientX-x;x=null;if(Math.abs(d)>45)show(d<0?i+1:i-1)});})();
-(()=>{const c=[...document.querySelectorAll('.gal-chips button')],t=[...document.querySelectorAll('.gal-item')];
-c.forEach(b=>b.addEventListener('click',()=>{c.forEach(x=>x.setAttribute('aria-pressed',x===b));t.forEach(x=>x.classList.toggle('is-off',!!b.dataset.e&&x.dataset.e!==b.dataset.e))}))})();
