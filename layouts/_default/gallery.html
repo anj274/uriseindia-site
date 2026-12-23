@@ -1,7 +1,10 @@
 {{/* Photos, order and write-ups come from data/gallery.yaml; image files are in assets/gallery/.
      Rows break once their photos are wide enough together: .gal-bd on computers, .gal-bt on tablets, .gal-bm on phones. */}}
 {{ define "main" }}
-<section class="pagehead"><div class="wrap"><p class="crumb"><a href="/">Home</a></p><h1>{{ .Title }}</h1></div></section>
+{{ with resources.Get "gallery-hero.webp" }}{{ $s := .Resize "1100x webp q80" }}<section class="gal-hero">
+  <img src="{{ .RelPermalink }}" srcset="{{ $s.RelPermalink }} 1100w, {{ .RelPermalink }} {{ .Width }}w" sizes="(max-width:640px) 150vw, 100vw" width="{{ .Width }}" height="{{ .Height }}" alt="" fetchpriority="high">
+  <div class="wrap"><h1><span>Gallery</span> Life on Stage</h1><p>Music · Dance · Since 1998</p></div>
+</section>{{ end }}
 {{ $photos := site.Data.gallery.photos }}
 <section class="gal"><div class="wrap gal-wrap">
   <div class="gal-wall">{{ $d := 0.0 }}{{ $n := 0.0 }}{{ $m := 0.0 }}{{ $last := sub (len $photos) 1 }}{{ range $i, $p := $photos }}{{ $img := resources.Get (printf "gallery/%s" .file) }}{{ if not $img }}{{ errorf "Gallery photo missing: assets/gallery/%s" .file }}{{ else }}{{ $t := $img.Fit "840x640 webp q80" }}{{ $r := div (float $img.Width) $img.Height }}{{ $d = add $d $r }}{{ $n = add $n $r }}{{ $m = add $m $r }}
