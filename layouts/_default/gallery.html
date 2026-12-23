@@ -2,11 +2,10 @@
      Rows break once their photos are wide enough together: .gal-bd on computers, .gal-bt on tablets, .gal-bm on phones. */}}
 {{ define "main" }}
 <section class="pagehead"><div class="wrap"><p class="crumb"><a href="/">Home</a></p><h1>{{ .Title }}</h1></div></section>
-{{ $photos := site.Data.gallery.photos }}{{ $events := slice }}{{ range $photos }}{{ $events = $events | append .event }}{{ end }}
+{{ $photos := site.Data.gallery.photos }}
 <section class="gal"><div class="wrap gal-wrap">
-  <div class="gal-chips" role="group" aria-label="Highlight an event"><button aria-pressed="true" data-e="">All</button>{{ range $events | uniq }}<button aria-pressed="false" data-e="{{ . }}">{{ . }}</button>{{ end }}</div>
   <div class="gal-wall">{{ $d := 0.0 }}{{ $n := 0.0 }}{{ $m := 0.0 }}{{ $last := sub (len $photos) 1 }}{{ range $i, $p := $photos }}{{ $img := resources.Get (printf "gallery/%s" .file) }}{{ if not $img }}{{ errorf "Gallery photo missing: assets/gallery/%s" .file }}{{ else }}{{ $t := $img.Fit "840x640 webp q80" }}{{ $r := div (float $img.Width) $img.Height }}{{ $d = add $d $r }}{{ $n = add $n $r }}{{ $m = add $m $r }}
-    <button class="gal-item{{ if lt $r 1.0 }} is-tall{{ end }}" style="--r:{{ printf "%.4f" $r }}" data-e="{{ .event }}" data-full="{{ $img.RelPermalink }}" data-cap="{{ .title }}" data-text="{{ .text }}" aria-label="Open photo: {{ .title }}. {{ .text }}"><img src="{{ $t.RelPermalink }}" width="{{ $t.Width }}" height="{{ $t.Height }}" alt="{{ .title }}" decoding="async"><span class="gal-over"><b>{{ .title }}</b><span>{{ .text }}</span></span></button>{{ if lt $i $last }}{{ if ge $d 5.9 }}<i class="gal-bd"></i>{{ $d = 0.0 }}{{ end }}{{ if ge $n 4.4 }}<i class="gal-bt"></i>{{ $n = 0.0 }}{{ end }}{{ if ge $m 2.9 }}<i class="gal-bm"></i>{{ $m = 0.0 }}{{ end }}{{ end }}{{ end }}{{ end }}
+    <button class="gal-item{{ if lt $r 1.0 }} is-tall{{ end }}" style="--r:{{ printf "%.4f" $r }}" data-full="{{ $img.RelPermalink }}" data-cap="{{ .title }}" data-text="{{ .text }}" aria-label="Open photo: {{ .title }}. {{ .text }}"><img src="{{ $t.RelPermalink }}" width="{{ $t.Width }}" height="{{ $t.Height }}" alt="{{ .title }}" decoding="async"><span class="gal-over"><b>{{ .title }}</b><span>{{ .text }}</span></span></button>{{ if lt $i $last }}{{ if ge $d 5.9 }}<i class="gal-bd"></i>{{ $d = 0.0 }}{{ end }}{{ if ge $n 4.4 }}<i class="gal-bt"></i>{{ $n = 0.0 }}{{ end }}{{ if ge $m 2.9 }}<i class="gal-bm"></i>{{ $m = 0.0 }}{{ end }}{{ end }}{{ end }}{{ end }}
   </div>
 </div></section>
 <dialog class="gal-lb" id="gal-lb" aria-label="Photo viewer">

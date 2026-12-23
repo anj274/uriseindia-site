@@ -3,17 +3,17 @@
 # Keep "text" under about 100 characters so it fits on the small tiles.
 # To add a photo: put the image in assets/gallery/ (up to about 1800 px) and add an entry here. Rows fill themselves.
 photos:
-  - {event: Taranga Ratna Awards, file: taranga-nruthya-kala-ratna-2019.webp, title: "Taranga Nruthya Kala Ratna 2019", text: "Our lifetime award, honouring a veteran artist in the world of dance."}
-  - {event: Taranga Ratna Awards, file: honouring-parents-of-artists.webp, title: "Honouring parents of artists", text: "The first organisation to do so. In frame: the parents of Bharatanatyam artist Smt Meera Sreenarayanan."}
-  - {event: URise Utsav, file: urise-utsav-2018.webp, title: "URise Utsav 2018", text: "A flautist on stage at our national festival, then called Tarang."}
-  - {event: URise Utsav, file: urise-utsav-2019-dancer.webp, title: "URise Utsav 2019", text: "A dancer lost in expression at the festival."}
-  - {event: URise Utsav, file: urise-utsav-2019-group.webp, title: "URise Utsav 2019", text: "All together on stage at Tarang 2019."}
-  - {event: URise Utsav, file: kathak-urise-utsav-2020.webp, title: "URise Utsav 2020", text: "A Kathak dancer in full twirl."}
-  - {event: Kalarpan, file: annual-vocal-music-showcase.webp, title: "Annual vocal music showcase", text: "Our students sing together on the Kalarpan stage."}
-  - {event: Kalarpan, file: kalarpan-2015.webp, title: "Kalarpan 2015", text: "Our annual day, when every student performs for parents and guests."}
-  - {event: Arangetrams, file: bharatanatyam-arangetram-2022.webp, title: "Arangetram 2022", text: "The debut every Bharatanatyam student trains for."}
-  - {event: Arangetrams, file: bharatanatyam-arangetram-2023.webp, title: "Arangetram 2023", text: "The moment a student becomes a performer."}
-  - {event: Prathama Namana, file: prathama-namana-2015.webp, title: "Prathama Namana 2015", text: "One dancer bows before another on a marigold-decked stage."}
-  - {event: Prathama Namana, file: prathama-namana-2023.webp, title: "Prathama Namana 2023", text: "Three young dancers, one striking pose."}
-  - {event: Workshops, file: padma-subrahmanyam-workshop.webp, title: "Workshop by Dr. Padma Subrahmanyam", text: "Dancers learning together, one gesture at a time."}
-  - {event: "Inauguration", file: inauguration-1998.webp, title: "Inauguration, 1998", text: "Lighting the lamp as URise India Foundation begins its journey."}
+  - {file: taranga-nruthya-kala-ratna-2019.webp, title: "Taranga Nruthya Kala Ratna 2019", text: "Our lifetime award, honouring a veteran artist in the world of dance."}
+  - {file: honouring-parents-of-artists.webp, title: "Honouring parents of artists", text: "The first organisation to do so. In frame: the parents of Bharatanatyam artist Smt Meera Sreenarayanan."}
+  - {file: urise-utsav-2018.webp, title: "URise Utsav 2018", text: "A flautist on stage at our national festival, then called Tarang."}
+  - {file: urise-utsav-2019-dancer.webp, title: "URise Utsav 2019", text: "A dancer lost in expression at the festival."}
+  - {file: urise-utsav-2019-group.webp, title: "URise Utsav 2019", text: "All together on stage at Tarang 2019."}
+  - {file: kathak-urise-utsav-2020.webp, title: "URise Utsav 2020", text: "A Kathak dancer in full twirl."}
+  - {file: annual-vocal-music-showcase.webp, title: "Annual vocal music showcase", text: "Our students sing together on the Kalarpan stage."}
+  - {file: kalarpan-2015.webp, title: "Kalarpan 2015", text: "Our annual day, when every student performs for parents and guests."}
+  - {file: bharatanatyam-arangetram-2022.webp, title: "Arangetram 2022", text: "The debut every Bharatanatyam student trains for."}
+  - {file: bharatanatyam-arangetram-2023.webp, title: "Arangetram 2023", text: "The moment a student becomes a performer."}
+  - {file: prathama-namana-2015.webp, title: "Prathama Namana 2015", text: "One dancer bows before another on a marigold-decked stage."}
+  - {file: prathama-namana-2023.webp, title: "Prathama Namana 2023", text: "Three young dancers, one striking pose."}
+  - {file: padma-subrahmanyam-workshop.webp, title: "Workshop by Dr. Padma Subrahmanyam", text: "Dancers learning together, one gesture at a time."}
+  - {file: inauguration-1998.webp, title: "Inauguration, 1998", text: "Lighting the lamp as URise India Foundation begins its journey."}
