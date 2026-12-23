@@ -1,31 +1,56 @@
-# Gallery photos, in the order they appear. Files live in assets/gallery/.
-# To add one: put the image there (up to about 1800 px) and add its file name and caption here.
-photos:
-  - file: bharatanatyam-arangetram-2023.webp
-    caption: "Bharatanatyam Arangetram 2023"
-  - file: padma-subrahmanyam-workshop.webp
-    caption: "Workshop by Dr. Padma Subrahmanyam"
-  - file: kathak-urise-utsav-2020.webp
-    caption: "Kathak dancer performing at URise Utsav 2020"
-  - file: annual-vocal-music-showcase.webp
-    caption: "Annual vocal music showcase of our students"
-  - file: bharatanatyam-arangetram-2022.webp
-    caption: "Bharatanatyam Arangetram 2022"
-  - file: urise-utsav-2018.webp
-    caption: "URise Utsav 2018"
-  - file: inauguration-1998.webp
-    caption: "Inauguration of URise India Foundation, 1998"
-  - file: honouring-parents-of-artists.webp
-    caption: "The first organisation to honor parents of artists. In frame: parents of Bharatanatyam dance artist Smt Meera Sreenarayanan"
-  - file: prathama-namana-2023.webp
-    caption: "Prathama Namana 2023"
-  - file: urise-utsav-2019-dancer.webp
-    caption: "URise Utsav 2019"
-  - file: kalarpan-2015.webp
-    caption: "Kalarpan 2015"
-  - file: urise-utsav-2019-group.webp
-    caption: "URise Utsav 2019"
-  - file: prathama-namana-2015.webp
-    caption: "Prathama Namana 2015"
-  - file: taranga-nruthya-kala-ratna-2019.webp
-    caption: "Taranga Nruthya Kala Ratna 2019"
+# Gallery sections and photos, in the order they appear. Files live in assets/gallery/.
+# Each "row" is one line of photos on a computer screen: two photos per row looks best.
+# To add a photo: put the image there (up to about 1800 px) and add its file name and caption to a row.
+sections:
+  - id: taranga-ratna
+    name: Taranga Ratna Awards & Honours
+    text: Felicitating veteran artists for a lifetime in music and dance, and the parents who stand behind young artists.
+    link: /social-initiative/
+    link_text: About the awards
+    rows:
+      - - {file: taranga-nruthya-kala-ratna-2019.webp, caption: "Taranga Nruthya Kala Ratna 2019"}
+        - {file: honouring-parents-of-artists.webp, caption: "The first organisation to honor parents of artists. In frame: parents of Bharatanatyam dance artist Smt Meera Sreenarayanan"}
+  - id: urise-utsav
+    name: URise Utsav
+    note: Formerly Tarang
+    text: Our national festival of Indian classical music and dance.
+    link: /events/urise-utsav/
+    link_text: About URise Utsav
+    rows:
+      - - {file: urise-utsav-2018.webp, caption: "URise Utsav 2018"}
+        - {file: urise-utsav-2019-dancer.webp, caption: "URise Utsav 2019"}
+      - - {file: urise-utsav-2019-group.webp, caption: "URise Utsav 2019"}
+        - {file: kathak-urise-utsav-2020.webp, caption: "Kathak dancer performing at URise Utsav 2020"}
+  - id: kalarpan
+    name: Kalarpan
+    text: Our annual day, where every student performs for parents and guests.
+    link: /events/kalarpan/
+    link_text: About Kalarpan
+    rows:
+      - - {file: annual-vocal-music-showcase.webp, caption: "Annual vocal music showcase of our students"}
+        - {file: kalarpan-2015.webp, caption: "Kalarpan 2015"}
+  - id: arangetrams
+    name: Arangetrams
+    text: The debut solo performance of a Bharatanatyam student, after years of training.
+    link: /academy/success-stories/
+    link_text: Meet our students
+    rows:
+      - - {file: bharatanatyam-arangetram-2022.webp, caption: "Bharatanatyam Arangetram 2022"}
+        - {file: bharatanatyam-arangetram-2023.webp, caption: "Bharatanatyam Arangetram 2023"}
+  - id: prathama-namana
+    name: Prathama Namana
+    rows:
+      - - {file: prathama-namana-2015.webp, caption: "Prathama Namana 2015"}
+        - {file: prathama-namana-2023.webp, caption: "Prathama Namana 2023"}
+  - id: workshops
+    name: Workshops
+    text: Learning directly from the masters.
+    rows:
+      - - {file: padma-subrahmanyam-workshop.webp, caption: "Workshop by Dr. Padma Subrahmanyam"}
+  - id: where-it-began
+    name: Where it began
+    text: The lamp is lit in 1998.
+    link: /about/our-story/
+    link_text: Read our story
+    rows:
+      - - {file: inauguration-1998.webp, caption: "Inauguration of URise India Foundation, 1998"}
