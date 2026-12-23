@@ -61,3 +61,5 @@ lb.addEventListener('click',e=>{if(e.target===lb||e.target.tagName==='FIGURE'||e
 lb.addEventListener('close',()=>items[i]&&items[i].focus());
 let x=null;lb.addEventListener('touchstart',e=>{x=e.touches.length===1?e.touches[0].clientX:null},{passive:true});
 lb.addEventListener('touchend',e=>{if(x===null)return;const d=e.changedTouches[0].clientX-x;x=null;if(Math.abs(d)>45)show(d<0?i+1:i-1)});})();
+(()=>{const h=document.querySelector('.gal-hero'),t=document.querySelector('.top');if(!h||!t)return;
+const f=()=>t.classList.toggle('is-clear',h.getBoundingClientRect().bottom>t.offsetHeight+60);addEventListener('scroll',f,{passive:true});f()})();
